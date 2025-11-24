@@ -1,10 +1,9 @@
-from flask import Blueprint, request, jsonify
+from flask import Blueprint, request, jsonify, current_app
 from models.user_model import User
 from database import db
 from datetime import datetime
 from functools import wraps
-# Importa as funções para criar o token
-from flask_jwt_extended import create_access_token
+from flask_jwt_extended import create_access_token # Importa as funções para criar o token
 
 # Cria um Blueprint (módulo de rotas) para Autenticação
 auth = Blueprint('auth', __name__)
@@ -48,7 +47,7 @@ def register():
 
 # ------------------------------------------------------------------
 # ENCODING: Rota POST /auth/login (Autenticação)
-# Requisito: Login e Geração de Token (simulado por enquanto)
+# Requisito: Login e Geração de Token 
 # ------------------------------------------------------------------
 @auth.route('/login', methods=['POST'])
 def login():
@@ -63,7 +62,7 @@ def login():
             # identity=user.id: guarda o ID do usuário dentro do token criptografado
             # additional_claims: guarda o perfil (role) para verificarmos permissão depois
             access_token = create_access_token(identity=str(user.id), additional_claims={"role": user.role})
-            
+            current_app.logger.info(f"Login efetuado com sucesso para: {email}") # LOG DE INFO
             return jsonify({
                 "message": "Login realizado com sucesso!",
                 "token": access_token,  # Token real (eyJh...)
@@ -71,4 +70,5 @@ def login():
                 "role": user.role
             }), 200
     else:
+        current_app.logger.warning(f"Tentativa de login falha para: {email}") # LOG DE AVISO
         return jsonify({"message": "Credenciais inválidas. Verifique seu e-mail e senha."}), 401 # Unauthorized

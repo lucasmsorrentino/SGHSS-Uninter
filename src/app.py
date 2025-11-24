@@ -6,10 +6,16 @@ from database import db# Importa a instância de DB
 from routes.auth_routes import auth # Importa o novo módulo de rotas
 from routes.patient_routes import patient # Importa o novo módulo
 from routes.appointment_routes import appointment_bp # Importa o módulo de rotas de agendamento
+import logging # IMPORTAR LOGGING
 
 def create_app(config_class=Config):
     app = Flask(__name__)
     app.config.from_object(config_class)
+
+    # <--- CONFIGURAR LOGS
+    # Isso fará com que mensagens de info e erro apareçam no terminal
+    logging.basicConfig(level=logging.INFO, 
+                        format='%(asctime)s - %(levelname)s - %(message)s')
 
     # Inicializa o SQLAlchemy com o app
     db.init_app(app)

@@ -20,11 +20,13 @@ def create_appointment():
     
     # Validação de campos obrigatórios
     if not data or 'patient_id' not in data or 'data_hora' not in data:
+        current_app.logger.warning("Dados incompletos para agendamento de consulta.")
         return jsonify({"message": "Dados incompletos. Informe patient_id e data_hora."}), 400
 
     # Verifica se o Paciente existe
     patient = Patient.query.get(data['patient_id'])
     if not patient:
+        current_app.logger.warning(f"Tentativa de agendamento para paciente inexistente: {data['patient_id']}")
         return jsonify({"message": "Paciente não encontrado."}), 404
 
     # Conversão de Data/Hora (Esperado: "2025-10-20 14:30:00")
@@ -54,12 +56,16 @@ def create_appointment():
     try:
         db.session.add(new_appointment)
         db.session.commit()
+        # Log de Sucesso (Info)
+        current_app.logger.info(f"Nova consulta agendada. ID: {new_appointment.id}")
         return jsonify({
             "message": "Consulta agendada com sucesso!",
             "appointment": new_appointment.to_dict()
         }), 201
     except Exception as e:
-        db.session.rollback()
+        # 3. Tratamento de Erro Crítico (Rollback e Log de Erro)
+        db.session.rollback() # Reverte a operação para não corromper o banco
+        current_app.logger.error(f"Erro ao agendar consulta: {str(e)}") # Log de erro
         return jsonify({"message": f"Erro ao agendar: {str(e)}"}), 500
 
 # ------------------------------------------------------------------
