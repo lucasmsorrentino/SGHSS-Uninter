@@ -8,6 +8,24 @@ O sistema visa centralizar a gestão de pacientes, profissionais de saúde e age
 
 **Ênfase:** Back-end (Modelagem de Dados, API, Regras de Negócio e Segurança).
 
+## 🎯 Escopo e Funcionalidades
+
+O projeto foi desenvolvido focando em um **Produto Mínimo Viável (MVP)**, priorizando o núcleo de atendimento e segurança.
+
+### ✅ Implementado (MVP)
+* **[RF001] Gestão de Pacientes:** Cadastro e listagem.
+* **[RF002] Autenticação Segura:** Login com JWT e Hashing de senhas.
+* **[RF003] Agendamento:** Marcação de consultas.
+* **[RF004] Telemedicina:** Suporte a links de videochamada.
+* **[RNF001/002] Segurança:** Estrutura Stateless e Proteção LGPD.
+
+### 🚧 Backlog (Futuro / Não Implementado)
+Conforme permitido nas orientações do projeto, as seguintes funcionalidades do estudo de caso foram mapeadas para desenvolvimento futuro:
+* **[RF005] Gestão Completa de Profissionais:** CRUD de médicos e enfermeiros.
+* **[RF006] Prontuário Eletrônico:** Histórico de evoluções clínicas.
+* **[RF007] Módulo Administrativo:** Gestão de leitos, estoque e financeiro.
+* **[RF008] Notificações:** Sistema de alertas para pacientes.
+
 ## 🛠 Tecnologias Utilizadas
 
 * **Linguagem:** Python 3.10+
