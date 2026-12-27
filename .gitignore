@@ -14,3 +14,8 @@ venv/               # Ignora o ambiente virtual
 
 # Variáveis de Ambiente (que contêm chaves secretas)
 .env
+# ambiente e dados locais
+venv/
+.venv/
+*.db
+__pycache__/

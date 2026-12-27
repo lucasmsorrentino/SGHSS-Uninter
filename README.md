@@ -26,6 +26,16 @@ Conforme permitido nas orientações do projeto, as seguintes funcionalidades do
 * **[RF007] Módulo Administrativo:** Gestão de leitos, estoque e financeiro.
 * **[RF008] Notificações:** Sistema de alertas para pacientes.
 
+## 🗺️ Modelagem
+
+Os documentos de análise estão em [`docs/`](docs/): [casos de uso](docs/casoDeUso.md), [arquitetura](docs/arquitetura.md), [DER](docs/DER.md) e [diagrama de classes](docs/diagramClass.md).
+
+<p>
+  <img src="docs/mermaid-diagram-2025-11-22-002123.png" width="32%" alt="Diagrama do sistema">
+  <img src="docs/mermaid-diagram-2025-11-22-002355.png" width="32%" alt="Diagrama do sistema">
+  <img src="docs/mermaid-diagram-2025-11-22-002550.png" width="32%" alt="Diagrama do sistema">
+</p>
+
 ## 🛠 Tecnologias Utilizadas
 
 * **Linguagem:** Python 3.10+
@@ -44,7 +54,7 @@ Conforme permitido nas orientações do projeto, as seguintes funcionalidades do
 
 1.  **Clone o repositório:**
     ```bash
-    git clone [https://github.com/Lucasmsorretino/SGHSS-Uninter](https://github.com/Lucasmsorretino/SGHSS-Uninter)
+    git clone https://github.com/lucasmsorrentino/SGHSS-Uninter.git
     cd SGHSS-Uninter
     ```
 
@@ -99,11 +109,7 @@ Conforme permitido nas orientações do projeto, as seguintes funcionalidades do
 ```text
 SGHSS_Uninter/
 ├── venv/                         # Ambiente virtual Python
-├── docs/                         # Documentação (PDF final, diagramas UML/DER)
-│   ├── Orientacoes.pdf
-│   ├── Roteiro.pdf
-│   ├── DER.png
-│   └── UML.png
+├── docs/                         # Caso de uso, arquitetura, DER e diagramas de classes
 ├── src/   
 │   ├── models/                   # Classes do Banco de Dados (ORM)
 │   │   ├── __init__.py           # Inicializa o DB e exporta os Models
@@ -113,16 +119,16 @@ SGHSS_Uninter/
 │   │   └── appointment_model.py  # Classe Appointment (marcar consultas) 
 │   ├── app.py                    # Entry Point da aplicação
 │   ├── config.py                 # Configurações (ex: Chave Secreta, Banco de Dados)
-│   ├── databse.py                # Instância do SQLAlchemy
+│   ├── database.py                # Instância do SQLAlchemy
 │   └── routes/                   # Rotas da API (Endpoints)
 │       ├── __init__.py
 │       ├── auth_routes.py        # Rotas de /login e /sign-up
 │       └── patient_routes.py     # Rotas de /pacientes
 │       └── appointment_routes.py # Rotas de /appointment
 ├── requirements.txt              # Dependências Python
-└── README.md                     # Documentaçãoo
+└── README.md                     # Documentação
 ```
 
 ## ✒️ Autor
 
-Desenvolvido por **Lucas MArtins Sorrentino** - RU: **4585828**.
+Desenvolvido por **Lucas Martins Sorrentino** - RU: **4585828**.
